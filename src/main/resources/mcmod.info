@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "mazemod",
+    "name": "The Maze World Mod Port",
+    "version": "${mod_version}",
+    "mcversion": "1.12.2",
+    "description": "An unofficial port of Maze Mod 1.2.5 to Minecraft 1.12.2.",
+    "authorList": [
+      "Lord_Chaos (Port Author)",
+      "supercat765 (Original Author)"
+    ],
+    "credits": "Original mod by supercat765. Port to Minecraft 1.12.2 by Lord_Chaos. Original inspiration: The Battle of the Labyrinth by Rick Riordan.",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/the-maze-world-mod"
+  }
+]

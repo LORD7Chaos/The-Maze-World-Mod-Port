@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mazemod:tntchest"
+    },
+    "facing=south": {
+      "model": "mazemod:tntchest"
+    },
+    "facing=east": {
+      "model": "mazemod:tntchest"
+    },
+    "facing=west": {
+      "model": "mazemod:tntchest"
+    }
+  }
+}

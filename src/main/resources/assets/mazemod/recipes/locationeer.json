@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ere",
+    "gMg",
+    "pTp"
+  ],
+  "key": {
+    "e": {
+      "item": "minecraft:emerald"
+    },
+    "p": {
+      "item": "minecraft:ender_pearl"
+    },
+    "M": {
+      "item": "minecraft:map"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "T": {
+      "item": "mazemod:transporter"
+    }
+  },
+  "result": {
+    "item": "mazemod:locationeer"
+  }
+}
