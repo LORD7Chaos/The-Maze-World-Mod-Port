@@ -32,7 +32,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.common.MinecraftForge;
-@Mod(modid=MazeMod.MODID,name="The Maze World Mod Port",version="1.0.0",acceptedMinecraftVersions="[1.12.2]",guiFactory="com.lord.MazeMod.MazeModGuiFactory")
+@Mod(modid=MazeMod.MODID,name="The Maze World Mod Port",version="1.2.0",acceptedMinecraftVersions="[1.12.2]",dependencies="after:divinerpg",guiFactory="com.lord.MazeMod.MazeModGuiFactory")
 @Mod.EventBusSubscriber(modid=MazeMod.MODID)
 public class MazeMod {
  public static final String MODID="mazemod";
@@ -56,6 +56,7 @@ public class MazeMod {
  }
  @Mod.EventHandler public void postload(net.minecraftforge.fml.common.event.FMLPostInitializationEvent event){
    MazeModCompatibility.register();
+   DivineRPGCompat.registerSpawns();
  }
  @SubscribeEvent public static void entities(RegistryEvent.Register<EntityEntry> e){
    e.getRegistry().registerAll(
@@ -109,6 +110,7 @@ public class MazeMod {
    if(net.minecraftforge.fml.common.Loader.isModLoaded("orespawn")) {
      ModdedMazeGen.loadOreSpawn();if(!ModdedMazeGen.OreSpawnOres.isEmpty())addBiome(e,"OreSpawn Cave Maze",new OreSpawnCaveMazeGen(),10);
    }
+   DivineRPGCompat.registerBiomes(e);
    if(WeightedRandom.getTotalWeight(GenLayerBiomesMaze.ListBiomes)<=0)GenLayerBiomesMaze.ListBiomes.add(new RandomBiome(getBiome("Bedrock Maze"),1));
    getBiome("Ender Maze").clearSpawns();
    getBiome("Ender Maze").AddSpawns(net.minecraft.init.Biomes.SKY);
@@ -131,7 +133,7 @@ public class MazeMod {
    getBiome("Withering Maze").AddSpawnMonster(EntityWitherSkeleton.class,100,3,6);
    getBiome("Withering Maze").AddSpawnMonster(EntityMiniWither.class,1,1,2);
  }
- private static void addBiome(RegistryEvent.Register<Biome> e,String name,MazeGenoratorBase gen,int weight){
+ public static void addBiome(RegistryEvent.Register<Biome> e,String name,MazeGenoratorBase gen,int weight){
    BiomeGenMaze b=new BiomeGenMaze(name,gen);b.setRegistryName(MODID,name.toLowerCase(Locale.ROOT).replace(' ','_'));e.getRegistry().register(b);Biomes.put(name,b);
    GenLayerBiomesMaze.ListBiomes.add(new RandomBiome(b,Math.max(0,config.get("BiomeProb",name,weight).getInt())));if(config.hasChanged())config.save();
  }
